@@ -1,4 +1,6 @@
 # inemaupsk
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-upsk/)
+
 
 Servidor de **upscaling de imagens** (super-resolution) baseado em
 [Spandrel](https://github.com/chaiNNer-org/spandrel), com 4 modelos ESRGAN-family
