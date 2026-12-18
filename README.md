@@ -1,5 +1,5 @@
 # inemaupsk
-[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-upsk/)
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-upsk/guia/)
 
 
 Servidor de **upscaling de imagens** (super-resolution) baseado em
