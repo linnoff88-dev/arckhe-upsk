@@ -37,12 +37,13 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-upsk/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-upsk/guia/">Guia</a></div>
 <div class="wrap">
 <h1>inemaupsk</h1>
+<p><a href="https://linnoff88-dev.github.io/arckhe-upsk/guia/"><img src="https://linnoff88-dev.github.io/arckhe-upsk/capa/capa.png" alt="ARCKHÉ AI"></a></p>
 <p>Servidor de <strong>upscaling de imagens</strong> (super-resolution) baseado em</p>
 <p><a href="https://github.com/chaiNNer-org/spandrel">Spandrel</a>, com 4 modelos ESRGAN-family</p>
 <p>prontos, API HTTP estilo <code>inemaimg</code>, e uma UI web pra testar / comparar lado a lado.</p>
 <p>> Projeto irmão de <code>~/projetos/inemaimg/</code>. Separado pra não travar a GPU</p>
 <p>> compartilhada durante o batch de <strong>~11M fotos</strong> (ver <code>PROJETO.md</code>).</p>
-<p>---</p>
+<hr>
 <h2>Stack</h2>
 <ul>
 <li><strong>NGC PyTorch 26.03</strong> arm64-sbsa (Blackwell sm_120, CUDA 13) — mesma base do <code>inemaimg</code></li>
@@ -54,13 +55,13 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <h2>Modelos inclusos (v0.2)</h2>
 <table>
 <tr><th>modelo</th><th>melhor pra</th><th>notas</th></tr>
-<tr><th>`4x-UltraSharp`</th><th>foto realista (default)</th><th>agressivo em detalhe, pode &quot;plasticar&quot; pele</th></tr>
-<tr><th>`RealESRGAN_x4plus`</th><th>foto JPEG-degradada</th><th>baseline robusto, treinado com simulação de degradação</th></tr>
-<tr><th>`4x_NMKD-Siax_200k`</th><th>foto comprimida</th><th>bom equilíbrio detalhe / artefato</th></tr>
-<tr><th>`4x_foolhardy_Remacri`</th><th>nitidez agressiva</th><th>mais contrastado</th></tr>
+<tr><th><code>4x-UltraSharp</code></th><th>foto realista (default)</th><th>agressivo em detalhe, pode "plasticar" pele</th></tr>
+<tr><th><code>RealESRGAN_x4plus</code></th><th>foto JPEG-degradada</th><th>baseline robusto, treinado com simulação de degradação</th></tr>
+<tr><th><code>4x_NMKD-Siax_200k</code></th><th>foto comprimida</th><th>bom equilíbrio detalhe / artefato</th></tr>
+<tr><th><code>4x_foolhardy_Remacri</code></th><th>nitidez agressiva</th><th>mais contrastado</th></tr>
 </table>
 <p>Todos são <strong>4x</strong> (output linear = 4× input). Sem inferência multi-escala no v1.</p>
-<p>---</p>
+<hr>
 <h2>Setup</h2>
 <pre>
 git clone &lt;repo&gt; ~/projetos/inemaupsk
@@ -78,10 +79,10 @@ curl -s http://localhost:8002/health | jq
 # {&quot;status&quot;:&quot;ok&quot;, &quot;available&quot;:[...4 models...], &quot;cached&quot;:[], &quot;default&quot;:&quot;4x-UltraSharp.pth&quot;, ...}
 </pre>
 <p>UI: <strong>http://localhost:8002</strong></p>
-<p>---</p>
+<hr>
 <h2>API HTTP</h2>
 <p>Mesmo padrão do <code>inemaimg</code>: JSON, base64 entrada/saída, lock asyncio serializa GPU.</p>
-<h3>`POST /upscale` — um modelo</h3>
+<h3><code>POST /upscale</code> — um modelo</h3>
 <pre>
 { &quot;image&quot;: &quot;&lt;base64 PNG/JPEG&gt;&quot;, &quot;model&quot;: &quot;4x-UltraSharp&quot; }
 </pre>
@@ -96,20 +97,20 @@ curl -s http://localhost:8002/health | jq
   &quot;elapsed_s&quot;: 4.48
 }
 </pre>
-<h3>`POST /upscale_all` — todos os modelos em sequência</h3>
+<h3><code>POST /upscale_all</code> — todos os modelos em sequência</h3>
 <pre>
 { &quot;image&quot;: &quot;&lt;base64&gt;&quot; }
 </pre>
-<p>Resposta: <code>{ "input_size": [...], "results": [{model, image, output_size, elapsed_s}, ...] }</code></p>
-<h3>`GET /models` — lista modelos disponíveis</h3>
-<h3>`GET /health` — status, cache, VRAM alocada</h3>
+<p>Resposta: <code>{ &quot;input_size&quot;: [...], &quot;results&quot;: [{model, image, output_size, elapsed_s}, ...] }</code></p>
+<h3><code>GET /models</code> — lista modelos disponíveis</h3>
+<h3><code>GET /health</code> — status, cache, VRAM alocada</h3>
 <h3>Limites</h3>
 <ul>
 <li>Input long side ≤ <strong>4096 px</strong> → HTTP <code>413</code> acima.</li>
 <li>Output sempre <strong>PNG</strong> (não acumula compressão JPEG).</li>
 <li><strong>Sem auth no v1</strong> — <code>0.0.0.0:8002</code> aberto na LAN. Fecha pra <code>127.0.0.1</code> ou põe API key antes de expor pra fora.</li>
 </ul>
-<p>---</p>
+<hr>
 <h2>Exemplos de chamada</h2>
 <h3>curl</h3>
 <pre>
@@ -143,11 +144,11 @@ open(&quot;foto_4x.png&quot;, &quot;wb&quot;).write(base64.b64decode(data[&quot;
 print(data[&quot;elapsed_s&quot;], &quot;s -&gt;&quot;, data[&quot;output_size&quot;])
 </pre>
 <h3>n8n / agentes</h3>
-<p>HTTP Request node → <code>POST http://<host>:8002/upscale</code>, body JSON com <code>image</code></p>
+<p>HTTP Request node → <code>POST http://&lt;host&gt;:8002/upscale</code>, body JSON com <code>image</code></p>
 <p>em base64. Retorno em <code>image</code> (base64 PNG) — decodifica num Function node ou</p>
 <p>encaminha pra próximo step que aceita base64.</p>
-<p>---</p>
-<h2>UI web (`/`)</h2>
+<hr>
+<h2>UI web (<code>/</code>)</h2>
 <p><code>http://localhost:8002</code> — playground minimalista:</p>
 <p>1. <strong>Imagem</strong> — arrastar, clicar pra escolher, ou colar (Ctrl+V do clipboard)</p>
 <p>2. <strong>Modo</strong> — toggle <code>um modelo</code> ↔ <code>todos (comparar)</code></p>
@@ -155,7 +156,7 @@ print(data[&quot;elapsed_s&quot;], &quot;s -&gt;&quot;, data[&quot;output_size&q
 <p>4. <strong>Upscale</strong> — botão verde; cards lado a lado com tempo + botão download.</p>
 <p>Clica na imagem pra lightbox em tela cheia.</p>
 <p>Modelos carregam <strong>lazy</strong> (1ª chamada) e ficam <strong>cacheados</strong> em VRAM.</p>
-<p>---</p>
+<hr>
 <h2>Latência observada (DGX Spark / GB10)</h2>
 <table>
 <tr><th>input</th><th>output</th><th>por modelo</th></tr>
@@ -164,7 +165,7 @@ print(data[&quot;elapsed_s&quot;], &quot;s -&gt;&quot;, data[&quot;output_size&q
 <tr><th>867×600</th><th>3468×2400</th><th>~4.5 s</th></tr>
 </table>
 <p><code>/upscale_all</code> é ~4× isso (4 modelos em sequência sob lock).</p>
-<p>---</p>
+<hr>
 <h2>Layout</h2>
 <pre>
 .
@@ -182,7 +183,7 @@ print(data[&quot;elapsed_s&quot;], &quot;s -&gt;&quot;, data[&quot;output_size&q
 ├── PROJETO.md           # decisões + perguntas em aberto (ler antes de mudar arquitetura)
 └── CLAUDE.md            # contexto pra futuras sessões Claude Code
 </pre>
-<p>---</p>
+<hr>
 <h2>Operação</h2>
 <ul>
 <li><strong>GPU compartilhada</strong> com <code>inemaimg</code>, sem MPS → containers competem por tempo.</li>
@@ -203,7 +204,6 @@ print(data[&quot;elapsed_s&quot;], &quot;s -&gt;&quot;, data[&quot;output_size&q
 <ul>
 <li>2× modelos especializados (arte/texto/anime) quando aparecer a demanda</li>
 </ul>
-</div>
 <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-upsk">arckhe-upsk</a></div>
 </body>
 </html>
